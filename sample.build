@@ -1,0 +1,7 @@
+# Illustrative QNX 8.0 startup excerpt, not a complete boot image
+[+script] startup-script = {
+    display_msg Starting services
+    waitfor /dev/pci
+    waitfor /dev/slog 1.5
+    reopen
+}

@@ -1,0 +1,11 @@
+const {analyze}=require("./budget.cjs"),assert=require("node:assert/strict");
+const run=s=>analyze("[+script] x = {\r\n"+s+"\r\n}");
+assert.equal(run("waitfor /dev/pci").seconds,5);
+assert.equal(run("reopen").waits[0].path,"/dev/console");
+assert.equal(run("reopen /dev/x 0.1\nwaitfor /dev/y 0.2").seconds,0.3);
+assert.equal(run("# waitfor /dev/x\n[+external] waitfor /dev/x").waits.length,0);
+assert.equal(run("waitfor /dev/a 1.12").notes.length,1);
+assert.equal(run("waitfor $DEVICE").notes.length,1);
+assert.equal(analyze("file = {\nwaitfor /dev/x\n}").waits.length,0);
+assert.equal(analyze("[+script] x = {").notes.length,1);
+console.log("8 checks passed");
